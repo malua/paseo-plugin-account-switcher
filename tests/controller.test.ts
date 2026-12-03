@@ -548,6 +548,8 @@ describe("confirmation token lifecycle", () => {
       await controller.integration(paseo, true);
       const binding = (await controller.store.read()).bindings[0];
       expect(binding).toMatchObject({ currentAccountId: account.id, pendingAccountId: null, launchAccountId: account.id, launchToken: null, status: "ready", error: null });
+      // Fork (#55): a signed-out account may sign in again under its settled agents, so check the reservation on a signed-in one.
+      await controller.store.change(r => { for (const a of r.accounts) if (a.id === account.id) a.authStatus = "ready"; });
       await expect(controller.login(paseo, account.id)).rejects.toThrow();
     });
 
