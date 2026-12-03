@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.11.6 - 2026-12-02
+
+### Fixed
+
+- Turning account switching back on releases old account reservations for stopped chats and keeps the account of any chat whose CLI is still running. A lost Paseo response no longer rolls back an account that the launcher may already be using.
+
+## 0.11.5 - 2026-12-02
+
+### Fixed
+
+- Claude usage reads share a five-minute minimum interval across polling, Refresh, and chat activity. HTTP 429 shows a separate retry countdown and respects the provider’s retry window, including after a restart.
+
+## 0.11.4 - 2026-12-02
+
+### Fixed
+
+- Accounts shows Claude sign-in recovery steps when macOS Keychain access is blocked, even when the limits check fails at the same time. A limits check blocked by unverified sign-in now asks you to check sign-in.
+- A temporary failure to read Paseo provider settings no longer turns off account switching or clears pending launch confirmations. The current operation can be retried when the host responds.
+- Enable account switching directly from the chat’s Account window. If the last turn ended in error, apply a new account once the agent has no active turn or pending permissions.
+
+## 0.11.3 - 2026-12-02
+
+### Changed
+
+- Added compatibility coverage for Paseo 0.19.0-beta.1. Existing minimum Paseo versions still apply.
+- After switching a chat to another provider, the composer shows the new provider's account and can switch to a managed account.
+
+### Fixed
+
+- The current CLI account and saved copies of that login no longer disappear from Paseo's Usage view and sidebar summary while account switching is on. The plugin reports that login when its launcher owns the provider, preferring a saved account's name without duplicating the login.
+
 ## 0.11.2 - 2026-11-30
 
 ### Fixed
